@@ -599,17 +599,6 @@ body {
     .scroller_8AE1Qq::-webkit-scrollbar-track {
         margin-bottom: calc(26px);
     }
-    .chatContent_z_gUBg:has(.typing_U9Tvvz) .messagesWrapper_8AE1Qq::before {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: var(--background-base-lower);
-        height: 26px;
-        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-        z-index: 2;
-    }
     .form_z_gUBg {
         display: flex;
         flex-direction: column;
@@ -628,6 +617,34 @@ body {
     }
     .channelBottomBarArea_z_gUBg {
         margin-top: var(--gap);
+    }
+    /* Use the same fade above the composer at the bottom and while scrolled up. */
+    .chatContent_z_gUBg:has(.typing_U9Tvvz.inTextChannel_U9Tvvz .typingDots_U9Tvvz) {
+        :is(.chatTypingGradientAtBottom_8AE1Qq, .chatTypingGradientNotAtBottom_8AE1Qq).chatGradientBase_8AE1Qq {
+            display: none;
+        }
+
+        .channelTextArea_z_gUBg {
+            anchor-name: --midnight-typing-composer;
+        }
+
+        .form_z_gUBg {
+            position: relative;
+            isolation: isolate;
+            anchor-scope: --midnight-typing-composer;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: auto 0 100%;
+                position-anchor: --midnight-typing-composer;
+                bottom: anchor(top, 100%);
+                height: 52px;
+                background: linear-gradient(to top, rgb(0 0 0 / 60%) 26px, transparent);
+                pointer-events: none;
+                z-index: -1;
+            }
+        }
     }
     .channelTextArea_z_gUBg {
         margin: 0;
