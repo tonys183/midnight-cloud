@@ -7,23 +7,131 @@
 @container body style(--panel-blur: on) {
     #app-mount {
         --panel-backdrop-filter: blur(var(--blur-amount));
+        --floating-panel-backdrop-filter: blur(var(--floating-panel-blur-amount, var(--blur-amount)));
+        --floating-panel-background: color-mix(in srgb, var(--bg-floating, var(--bg-3)) var(--floating-panel-opacity, 60%), transparent);
     }
 
     .popover_DpHsW6.popover_DpHsW6 /* message hover quick action bar */,
-        .tooltip_3_v8qp /* tooltips */ {
-        background: var(--bg-floating);
+    .tooltip_3_v8qp /* tooltips */,
+    .contentWrapper_58b0l2 /* emoji, sticker and GIF picker */,
+    .wrapper_-sZhZn:not(.emojiPickerHasTabWrapper_-sZhZn) .emojiPicker_-sZhZn /* standalone emoji picker */,
+    .root__KoJTP /* standard dialogs */,
+    .container_dvN-MP:not(:where(.modal__F9ieB *, .root__KoJTP *)) /* native settings dialogs */,
+    :is(.theme-dark, .theme-light) .modal_sg1OPw /* legacy dialogs */,
+    .modal__F9ieB:not(:has(.sidebar_cR4ic2)) .modalContent__F9ieB /* dialogs with a separate frame */,
+    .outer_P1YEjQ.user-profile-popout:not(.custom-theme-background) /* small profile popup */,
+    .autocomplete_rg6La1 /* autocomplete */,
+    .container_cbVzxY /* search suggestions */,
+    .quickswitcher_a1DYes /* quick switcher */,
+    .popout_uFkqU2 /* select dropdown */,
+    .popoutContainer_jPwMSg /* color picker */,
+    .messagesPopoutWrap_6bgemo /* inbox */,
+    .popout_j5xNzb /* channel hover popout */,
+    .bar_t1P8Sn /* channel list new unreads bar */,
+    .orbWalletContainer_hSuDqh {
+        background: var(--floating-panel-background);
+        backdrop-filter: var(--floating-panel-backdrop-filter);
     }
-    .menu_M3qk4j /* context menus */,
-        .contentWrapper_58b0l2 /* emoji/gif panel */,
-        .root__KoJTP /* modals like invite */,
-        .outer_P1YEjQ.user-profile-popout:not(.custom-theme-background) /* small profile popup */,
-        .autocomplete_rg6La1 /* autocomplete */,
-        .container_cbVzxY /* search suggestions */,
-        .messagesPopoutWrap_6bgemo /* inbox */,
-        .popout_j5xNzb /* channel hover popout */,
-        .bar_t1P8Sn /* channel list new unreads bar */ {
-        background: var(--bg-floating);
+
+    /* Use the picker surface across the category rail, headings and search header. */
+    :is(.contentWrapper_58b0l2, .emojiPicker_-sZhZn) {
+        .wrapper_6AvvhR /* category rail */,
+        .wrapper_mTknAg /* pack rail */,
+        .wrapper_kSdzCr /* category heading */,
+        .categoryHeader_3dKq9h /* pack heading */,
+        .activeNitroHeader_6c9R7U,
+        .activeNitroHeader_dCw_12,
+        .header_-sZhZn /* emoji search */,
+        .header_WSRqCO /* sticker search */,
+        .inspector_1bDrGE,
+        .container_rfDq2B,
+        .header_rfDq2B {
+            background-color: transparent;
+        }
     }
+
+    /* Only the dialog surface should add a tint. */
+    .root__KoJTP .footer__KoJTP,
+    :is(.root__KoJTP, .modal__F9ieB) .container_dvN-MP,
+    :is(.layer_C_WHpX, .container_dvN-MP) .container_NdjzJd,
+    .container_dvN-MP .scrollerBase_tqapBM,
+    :is(.outerContainer__F9ieB, .modal__F9ieB):not(:has(.sidebar_cR4ic2)),
+    .modal__F9ieB:not(:has(.sidebar_cR4ic2)) .modalContentInner__F9ieB {
+        background: none;
+    }
+
+    .tooltipLayer_ZDdyhE > div {
+        border-radius: var(--radius-sm);
+        backdrop-filter: var(--floating-panel-backdrop-filter);
+
+        .tooltip_ZDdyhE {
+            background: var(--floating-panel-background);
+        }
+    }
+}
+
+/* Context menus have their own opacity and blur. */
+.menu_M3qk4j {
+    background: color-mix(in srgb, var(--bg-3) var(--context-menu-opacity, 75%), transparent);
+
+    &::before {
+        --menu-blur-size: calc(100% - 1px);
+
+        content: '';
+        position: absolute;
+        width: var(--menu-blur-size);
+        height: var(--menu-blur-size);
+        border-radius: inherit;
+        backdrop-filter: blur(var(--context-menu-blur-amount, 3px));
+        pointer-events: none;
+        z-index: -1;
+    }
+}
+.submenuPaddingContainer_nitlyF > .menu_M3qk4j::before {
+    width: calc(var(--menu-blur-size) - 24px);
+}
+
+/* The settings surface controls its own tint, independently of the modal backdrop. */
+.backdrop_C_WHpX:has(+ .layer_C_WHpX .sidebar_cR4ic2),
+.layer_C_WHpX:has(.sidebar_cR4ic2) > .backdrop_C_WHpX {
+    background: transparent !important;
+}
+
+/* Keep the frame and sidebar seams invisible in user settings. */
+:is(.outerContainer__F9ieB, .modal__F9ieB):has(.sidebar_cR4ic2) {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* Paint the settings surface inside the modal frame. */
+.modal__F9ieB:has(.sidebar_cR4ic2) {
+    .modalContent__F9ieB {
+        background: color-mix(in srgb, var(--bg-3) var(--settings-opacity, 66.5%), transparent);
+        backdrop-filter: blur(var(--settings-blur-amount, 3px));
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    .modalContentInner__F9ieB,
+    .sidebar_cR4ic2 {
+        background: none;
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    /* The modal content is the only tinted surface, including the header. */
+    .container_NdjzJd,
+    .container_dvN-MP,
+    .content_3Rvb29,
+    .contentHeader_3Rvb29,
+    .contentBody_3Rvb29 {
+        background: none;
+    }
+}
+
+.fixedContent_cR4ic2.withShadow_cR4ic2::after {
+    display: none;
 }
 
 @property --transparency-tweaks {

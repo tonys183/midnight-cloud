@@ -1,4 +1,5 @@
 body {
+    --typing-row-height: 26px;
     --chatbar-height: 47px; /* height of the chatbar (52px by default, 47px to align it with the user panel) */
 
     --custom-channel-textarea-text-area-height: var(--chatbar-height);
@@ -24,6 +25,11 @@ body {
 .attachButton_2x8-Qn {
     display: flex;
     align-items: center;
+}
+
+.chatTypingGradientAtBottom_8AE1Qq.chatGradientBase_8AE1Qq,
+.chatTypingGradientNotAtBottom_8AE1Qq.chatGradientBase_8AE1Qq {
+    display: none;
 }
 
 @container body style(--custom-chatbar: separated) {
@@ -70,35 +76,6 @@ body {
     .channelBottomBarArea_z_gUBg {
         margin-top: var(--gap);
     }
-    /* Use the same fade above the composer at the bottom and while scrolled up. */
-    .chatContent_z_gUBg:has(.typing_U9Tvvz.inTextChannel_U9Tvvz .typingDots_U9Tvvz) {
-        :is(.chatTypingGradientAtBottom_8AE1Qq, .chatTypingGradientNotAtBottom_8AE1Qq).chatGradientBase_8AE1Qq {
-            display: none;
-        }
-
-        .channelTextArea_z_gUBg {
-            anchor-name: --midnight-typing-composer;
-        }
-
-        .form_z_gUBg {
-            position: relative;
-            isolation: isolate;
-            anchor-scope: --midnight-typing-composer;
-
-            &::after {
-                content: '';
-                position: absolute;
-                inset: auto 0 100%;
-                position-anchor: --midnight-typing-composer;
-                bottom: anchor(top, 100%);
-                height: 52px;
-                margin-bottom: -5px;
-                background: linear-gradient(to top, rgb(0 0 0 / 60%) 26px, transparent);
-                pointer-events: none;
-                z-index: -1;
-            }
-        }
-    }
     .channelTextArea_z_gUBg {
         margin: 0;
         background-color: var(--background-base-lower);
@@ -129,3 +106,78 @@ body {
     }
 }
 
+@container body style(--custom-chatbar: separated) {
+    .form_z_gUBg.formWithLoadedChatInput_z_gUBg .wrapper_ST_Y69 {
+        background-color: var(--background-base-lower);
+        border-radius: var(--radius-none);
+        overflow: hidden;
+    }
+}
+
+@container body style(--custom-chatbar: separated) and style(--typing-position: below) {
+    .base_pog62O {
+        --typing-panel-offset: var(--typing-row-height);
+
+        .panels_pog62O {
+            background: none;
+            backdrop-filter: none;
+            border-color: transparent;
+            border-radius: var(--radius-sm);
+            isolation: isolate;
+            overflow: visible;
+
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                background-color: var(--background-base-lower);
+                backdrop-filter: var(--panel-backdrop-filter);
+                pointer-events: none;
+                z-index: -1;
+            }
+
+            /* Paint behind the rounded profile corners. */
+            &::before {
+                inset: calc(-1 * var(--border-thickness));
+                border-radius: 0;
+            }
+
+            &::after {
+                inset: calc(100% + var(--border-thickness)) calc(-1 * var(--border-thickness)) auto;
+                height: var(--typing-panel-offset);
+            }
+        }
+    }
+
+    .form_z_gUBg:has(.channelTextArea_z_gUBg),
+    .form_z_gUBg.formWithLoadedChatInput_z_gUBg:has(.wrapper_ST_Y69) {
+        position: relative;
+        padding-bottom: var(--typing-row-height);
+
+        /* Extend the chatbar surface over the reserved typing row. */
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 0;
+            height: var(--typing-row-height);
+            background-color: var(--background-base-lower);
+            backdrop-filter: var(--panel-backdrop-filter);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .typing_U9Tvvz.inTextChannel_U9Tvvz {
+            top: auto;
+            bottom: 0;
+            height: var(--typing-row-height);
+            z-index: 1;
+        }
+    }
+
+    .scrollerSpacer_8AE1Qq {
+        height: var(--space-xs);
+    }
+    .scroller_8AE1Qq::-webkit-scrollbar-track {
+        margin-bottom: 0;
+    }
+}

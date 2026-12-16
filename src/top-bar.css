@@ -79,6 +79,15 @@ body {
     .chat_z_gUBg > .layerContainer_VVADeK {
         z-index: 999;
     }
+
+    /* Keep the image viewer clear of the window controls. */
+    #app-mount,
+    .modal__F9ieB {
+        --custom-viewport-padding: calc(var(--space-40) + var(--custom-app-top-bar-height) + var(--border-thickness));
+    }
+    .layerContainer_VVADeK .carouselModal_7QK1F9 {
+        margin-top: var(--custom-viewport-padding);
+    }
     .subtitleContainer_z_gUBg {
         height: var(--custom-channel-header-height);
     }
@@ -90,7 +99,8 @@ body {
         padding-top: 0;
         padding-bottom: 0;
     }
-    .base_pog62O:has(.notice_Q02kKo) > .bar_3zSH5d > .trailing_3zSH5d {
+    .base_pog62O:has(> :is(.notice_Q02kKo, .notice_6g5Jai)) > .bar_3zSH5d > .trailing_3zSH5d,
+    .base_pog62O:has(> #bd-notices > .bd-notice) > .bar_3zSH5d > .trailing_3zSH5d {
         top: calc(var(--top-bar-height) + 8px + 40px + var(--gap) + var(--border-thickness));
     }
     /* .base__5e434:has(.winButtons_c38106) {

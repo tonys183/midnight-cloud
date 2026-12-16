@@ -1,112 +1,112 @@
-name: Reportar un problema
-description: Informar errores visuales o de funcionamiento de midnight-cloud.
+name: Report a problem
+description: Report visual or functional issues with midnight-cloud.
 title: "[Error]: "
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Qué sucede
-      description: Descripción del problema y del lugar donde aparece.
-      placeholder: Describir el comportamiento observado, dónde ocurre y cuándo aparece.
+      label: What happens
+      description: Description of the issue and where it occurs.
+      placeholder: Describe the observed behavior, where it occurs, and when it appears.
     validations:
       required: true
 
   - type: dropdown
     id: component
     attributes:
-      label: Componente afectado
+      label: Affected component
       multiple: true
       options:
-        - Colores e iconos
-        - Lista de servidores o canales
-        - Chat y mensajes
-        - Barra de escritura
-        - Barra superior y controles de ventana
-        - Panel de usuario o perfiles
-        - Ajustes, menús o ventanas emergentes
-        - Llamadas y pantalla compartida
+        - Colors and icons
+        - Server or channel list
+        - Chat and messages
+        - Message input bar
+        - Top bar and window controls
+        - User panel or profiles
+        - Settings, menus, or pop-ups
+        - Calls and screen sharing
         - Addons
-        - Construcción o prueba local
-        - Otro / no identificado
+        - Build or local testing
+        - Other / unidentified
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Resultado esperado
-      placeholder: Describir el aspecto o comportamiento esperado.
+      label: Expected result
+      placeholder: Describe the expected appearance or behavior.
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Pasos para reproducirlo
+      label: Steps to reproduce
       placeholder: |
-        1. Abrir...
-        2. Seleccionar...
-        3. El problema aparece cuando...
+        1. Open...
+        2. Select...
+        3. The issue occurs when...
     validations:
       required: true
 
   - type: dropdown
     id: discord-channel
     attributes:
-      label: Canal de Discord
+      label: Discord channel
       options:
         - Stable
         - PTB
         - Canary
-        - No identificado
+        - Unidentified
     validations:
       required: true
 
   - type: textarea
     id: environment
     attributes:
-      label: Entorno y versiones
-      description: Incluir las versiones disponibles y si se utiliza el tema publicado o el test local.
+      label: Environment and versions
+      description: Include the available versions and whether you are using the released theme or the local test version.
       placeholder: |
-        Sistema operativo:
-        Versión o número de compilación de Discord:
-        Versión de BetterDiscord u otro cliente modificado:
-        Versión de midnight-cloud:
-        Tema publicado o test local:
+        Operating system:
+        Discord version or build number:
+        BetterDiscord or other modified client version:
+        midnight-cloud version:
+        Released theme or local test version:
     validations:
       required: true
 
   - type: input
     id: element-class
     attributes:
-      label: Clase del elemento afectado
-      description: Desde el inspector de Discord, seleccionar el elemento y copiar su atributo class completo, incluido el hash. Campo opcional si no se puede identificar.
-      placeholder: Clases copiadas del atributo class del elemento.
+      label: Affected element class
+      description: In the Discord inspector, select the element and copy its full class attribute, including the hash. This field is optional if the class cannot be identified.
+      placeholder: Classes copied from the element's class attribute.
 
   - type: textarea
     id: inspected-css
     attributes:
-      label: CSS o variables del inspector
-      description: Información relevante del inspector, como reglas CSS, propiedades, variables o valores calculados relacionados con el problema. Campo opcional.
+      label: CSS or variables from the inspector
+      description: Relevant information from the inspector, such as CSS rules, properties, variables, or computed values related to the issue. Optional field.
       placeholder: |
-        /* Reglas CSS o valores relevantes del inspector. */
+        /* Relevant CSS rules or values from the inspector. */
       render: css
 
   - type: upload
     id: attachments
     attributes:
-      label: Capturas y archivos adjuntos
-      description: Adjuntar capturas del problema, del inspector o archivos CSS y registros que ayuden a reproducirlo.
+      label: Screenshots and attachments
+      description: Attach screenshots of the issue or the inspector, or CSS files and logs that help reproduce the issue.
     validations:
       required: false
 
   - type: textarea
     id: customizations
     attributes:
-      label: Addons, plugins y CSS adicional
-      description: Indicar los complementos activos y si el problema también aparece al desactivar otros temas, plugins o reglas personalizadas.
+      label: Addons, plugins, and additional CSS
+      description: Specify the active addons and whether the issue also occurs when other themes, plugins, or custom rules are disabled.
       placeholder: |
-        Addons activos:
-        Plugins relacionados:
-        Cambios de CSS relevantes:
-        Resultado sin otras personalizaciones:
+        Active addons:
+        Related plugins:
+        Relevant CSS changes:
+        Result without other customizations:

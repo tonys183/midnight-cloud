@@ -76,7 +76,7 @@ body {
 }
 
 .panels_pog62O /* user panel */ {
-    bottom: 0;
+    bottom: var(--typing-panel-offset, 0px);
     left: 0;
     width: 100%;
 }
@@ -86,7 +86,7 @@ body {
 }
 
 .guilds_pog62O /* server list */ {
-    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap));
+    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap) + var(--typing-panel-offset, 0px));
     margin-right: var(--gap);
 }
 .guilds_pog62O + div:not(.sidebarList_pog62O) /* betterfolders */ {
@@ -104,7 +104,12 @@ body {
 }
 
 .sidebarList_pog62O /* channel list */ {
-    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap));
+    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap) + var(--typing-panel-offset, 0px));
+    border-top: var(--border-thickness) solid var(--border-subtle) !important;
+
+    &:hover {
+        border-top-color: var(--border-hover) !important;
+    }
 }
 .container_H5ozaj /* channel list inner */ {
     padding-bottom: 0;
@@ -168,9 +173,13 @@ body {
     margin-bottom: var(--gap);
 }
 .title_z_gUBg /* chat titlebar inner */ {
-    border: none;
+    border: none !important;
     background: none !important;
     margin-bottom: 0;
+}
+
+.headerBar_tSk_LE /* quests page titlebar */ {
+    border: var(--border-thickness) solid var(--border-subtle) !important;
 }
 
 .page_pog62O > div > .chat_z_gUBg > .content_z_gUBg /* chat outer */ {
@@ -239,6 +248,16 @@ body {
     overflow: hidden;
     height: auto;
 }
+.shopContainer_XBXDcd,
+.filterBar_sO1rm5,
+.page_4Qm5zV:has(.shopScroll_4Qm5zV),
+.shopScroll_4Qm5zV {
+    background-color: transparent !important;
+}
+
+.shop_Mqg79R .shopViewWrapper_Mqg79R {
+    overflow: hidden;
+}
 .shop_XBXDcd /* shop inner scroller */ {
     margin-top: calc(var(--custom-channel-header-height) * -1 - 16px);
 }
@@ -259,7 +278,9 @@ body {
     margin-left: var(--gap);
 }
 
-.notice_Q02kKo /* notice banner */ {
+.notice_Q02kKo /* notice banner */,
+.notice_6g5Jai /* nitro notice */,
+#bd-notices .bd-notice {
     margin: 0 var(--gap) var(--gap) 0;
     border-radius: var(--radius-md);
     box-sizing: border-box;
@@ -438,6 +459,9 @@ body {
     border: 1px solid var(--border-subtle);
     background-position: center calc(-1 * var(--border-thickness));
     background-size: 100% calc(100% + 2 * var(--border-thickness));
+}
+.sidebarContainer_MLLsfk .outer_P1YEjQ /* Mod View profile */ {
+    border-width: var(--border-thickness);
 }
 .root_NxZlvf {
     background: none;

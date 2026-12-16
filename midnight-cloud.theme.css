@@ -2,7 +2,7 @@
  * @name midnight (cloud)
  * @description a dark, customizable discord theme, based on refact0r
  * @author tonys183
- * @version 0.0.5
+ * @version 0.0.6
  * @website https://github.com/tonys183/midnight-cloud
  * @source https://github.com/tonys183/midnight-cloud/blob/master/midnight-cloud.theme.css
  * @authorLink https://github.com/tonys183/
@@ -19,234 +19,344 @@
 
 body {
     /* font options */
+    /* change to '' for default discord font */
     --font: '';
+
     /* change to '' for default discord font */
     --code-font: '';
-    /* change to '' for default discord font */
-    font-weight: 400;
+
     /* normal text font weight. DOES NOT AFFECT BOLD TEXT */
+    font-weight: 400;
 
     /* sizes */
-    --gap: 0px;
     /* spacing between panels */
-    --divider-thickness: 4px;
+    --gap: 0px;
+
     /* thickness of unread messages divider and highlighted message borders */
-    --border-thickness: 1px;
+    --divider-thickness: 4px;
+
     /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+    --border-thickness: 1px;
 
     /* animation/transition options */
-    --animations: on;
     /* off: disable animations/transitions, on: enable animations/transitions */
-    --list-item-transition: 0.2s ease;
+    --animations: on;
+
     /* transition for list items */
-    --dms-icon-svg-transition: 0.4s ease;
+    --list-item-transition: 0.2s ease;
+
     /* transition for the dms icon */
-    --border-hover-transition: 0.2s ease;
+    --dms-icon-svg-transition: 0.4s ease;
+
     /* transition for borders when hovered */
+    --border-hover-transition: 0.2s ease;
 
     /* top bar options */
-    --top-bar-height: calc(var(--gap) + 40px);
     /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
-    --top-bar-button-position: hide;
+    --top-bar-height: calc(var(--gap) + 40px);
+
     /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
-    --top-bar-title-position: off;
+    --top-bar-button-position: hide;
+
     /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
-    --subtle-top-bar-title: off;
+    --top-bar-title-position: off;
+
     /* off: default, on: hide the icon and use subtle text color (like old discord) */
+    --subtle-top-bar-title: off;
 
     /* window controls */
-    --custom-window-controls: on;
     /* off: default window controls, on: custom window controls */
-    --window-control-size: 12px;
+    --custom-window-controls: on;
+
     /* size of custom window controls */
+    --window-control-size: 12px;
 
     /* dms button options */
-    --custom-dms-icon: custom;
     /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
-    --dms-icon-svg-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 27' width='24' height='24'%3E%3Cpath fill='currentColor' d='M0 0h7v1H6v1H5v1H4v1H3v1H2v1h5v1H0V6h1V5h1V4h1V3h1V2h1V1H0m13 2h5v1h-1v1h-1v1h-1v1h3v1h-5V7h1V6h1V5h1V4h-3m8 5h1v5h1v-1h1v1h-1v1h1v-1h1v1h-1v3h-1v1h-2v1h-1v1h1v-1h2v-1h1v2h-1v1h-2v1h-1v-1h-1v1h-6v-1h-1v-1h-1v-2h1v1h2v1h3v1h1v-1h-1v-1h-3v-1h-4v-4h1v-2h1v-1h1v-1h1v2h1v1h1v-1h1v1h-1v1h2v-2h1v-2h1v-1h1M8 14h2v1H9v4h1v2h1v1h1v1h1v1h4v1h-6v-1H5v-1H4v-5h1v-1h1v-2h2m17 3h1v3h-1v1h-1v1h-1v2h-2v-2h2v-1h1v-1h1m1 0h1v3h-1v1h-2v-1h1v-1h1'%3E%3C/path%3E%3C/svg%3E");
+    --custom-dms-icon: custom;
+
     /* icon svg url. MUST BE A SVG. */
-    --dms-icon-svg-size: 90%;
+    --dms-icon-svg-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 27' width='24' height='24'%3E%3Cpath fill='currentColor' d='M0 0h7v1H6v1H5v1H4v1H3v1H2v1h5v1H0V6h1V5h1V4h1V3h1V2h1V1H0m13 2h5v1h-1v1h-1v1h-1v1h3v1h-5V7h1V6h1V5h1V4h-3m8 5h1v5h1v-1h1v1h-1v1h1v-1h1v1h-1v3h-1v1h-2v1h-1v1h1v-1h2v-1h1v2h-1v1h-2v1h-1v-1h-1v1h-6v-1h-1v-1h-1v-2h1v1h2v1h3v1h1v-1h-1v-1h-3v-1h-4v-4h1v-2h1v-1h1v-1h1v2h1v1h1v-1h1v1h-1v1h2v-2h1v-2h1v-1h1M8 14h2v1H9v4h1v2h1v1h1v1h1v1h4v1h-6v-1H5v-1H4v-5h1v-1h1v-2h2m17 3h1v3h-1v1h-1v1h-1v2h-2v-2h2v-1h1v-1h1m1 0h1v3h-1v1h-2v-1h1v-1h1'%3E%3C/path%3E%3C/svg%3E");
+
     /* size of the svg (css mask-size property) */
-    --dms-icon-color-before: var(--icon-subtle);
+    --dms-icon-svg-size: 90%;
+
     /* normal icon color */
-    --dms-icon-color-after: var(--white);
+    --dms-icon-color-before: var(--icon-subtle);
+
     /* icon color when button is hovered/selected */
-    --custom-dms-background: off;
+    --dms-icon-color-after: var(--white);
+
     /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
-    --dms-background-image-url: url('');
+    --custom-dms-background: off;
+
     /* url of the background image */
-    --dms-background-image-size: cover;
+    --dms-background-image-url: url('');
+
     /* size of the background image (css background-size property) */
-    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2));
+    --dms-background-image-size: cover;
+
     /* fixed color/gradient (css background property) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2));
 
     /* background image options */
-    --background-image: on;
     /* off: no background image, on: enable background image (must set url variable below) */
-    --background-image-url: url('https://cdn.steamstatic.com/steamcommunity/public/images/items/286240/3e6b6698b9767ac7ba22c228ebb063c613a77cd8.jpg');
+    --background-image: on;
+
     /* url of the background image */
+    --background-image-url: url('https://cdn.steamstatic.com/steamcommunity/public/images/items/286240/3e6b6698b9767ac7ba22c228ebb063c613a77cd8.jpg');
 
     /* transparency/blur options */
     /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
-    --transparency-tweaks: on;
     /* off: no changes, on: remove some elements for better transparency */
-    --remove-bg-layer: off;
+    --transparency-tweaks: on;
+
     /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
-    --panel-blur: on;
+    --remove-bg-layer: off;
+
     /* off: no changes, on: blur the background of panels */
+    --panel-blur: on;
+
+    /* blur for the main panels */
     --blur-amount: 3px;
-    /* amount of blur */
+
+    /* floating panel options (requires panel blur) */
+    /* 0%: transparent, 100%: opaque */
+    --floating-panel-opacity: 60%;
+
+    /* 0px: no blur */
+    --floating-panel-blur-amount: 12px;
+
+    /* tint for pickers, search suggestions, dialogs, and tooltips */
     --bg-floating: var(--bg-3);
-    /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* context menu options */
+    /* 0%: transparent, 100%: opaque */
+    --context-menu-opacity: 60%;
+
+    /* 0px: no blur */
+    --context-menu-blur-amount: 12px;
+
+    /* settings window options */
+    /* 0%: transparent, 100%: opaque */
+    --settings-opacity: 50%;
+
+    /* 0px: no blur */
+    --settings-blur-amount: 12px;
 
     /* chatbar options */
-    --custom-chatbar: separated;
     /* off: default chatbar, separated: chatbar separated from chat */
-    --chatbar-height: 50px;
+    --custom-chatbar: separated;
+
+    /* above or below the separated chatbar */
+    --typing-position: below;
+
     /* height of the chatbar (56px by default, 47px to align with user panel, 56px recommended for separated) */
+    --chatbar-height: 50px;
 
     /* other options */
-    --small-user-panel: on;
     /* off: default user panel, on: smaller user panel like in old discord */
+    --small-user-panel: on;
 }
 
 /* color options */
 :root {
-    --colors: on;
     /* off: discord default colors, on: midnight custom colors */
+    --colors: on;
 
     /* text colors */
-    --text-0: hsl(0, 0%, 100%);
     /* text on colored elements */
-    --text-1: hsl(0, 0%, 100%);
+    --text-0: hsl(0, 0%, 100%);
+
     /* other normally white text */
-    --text-2: hsl(0, 0%, 100%);
+    --text-1: hsl(0, 0%, 100%);
+
     /* headings and important text */
-    --text-3: hsl(0, 0%, 70%);
+    --text-2: hsl(0, 0%, 100%);
+
     /* normal text */
-    --text-4: hsl(0, 0%, 75%);
+    --text-3: hsl(0, 0%, 70%);
+
     /* icon buttons and channels */
-    --text-5: hsl(217, 6%, 25%);
+    --text-4: hsl(0, 0%, 75%);
+
     /* muted channels/chats and timestamps */
+    --text-5: hsl(217, 6%, 25%);
 
     /* background and dark colors */
-    --bg-1: rgb(26, 26, 26);
     /* dark buttons when clicked */
-    --bg-2: rgb(12, 12, 12);
+    --bg-1: rgb(26, 26, 26);
+
     /* dark buttons */
-    --bg-3: rgb(10, 10, 10);
+    --bg-2: rgb(12, 12, 12);
+
     /* spacing, secondary elements */
-    --bg-4: rgba(0, 0, 0, 0.665);
+    --bg-3: rgb(10, 10, 10);
+
     /* main background color */
+    --bg-4: rgba(0, 0, 0, 0.665);
+
+    /* Other things */
     --bg-5: rgb(19, 18, 18);
+
     /* Other things */
     --bg-6: rgb(10, 10, 10);
-    /* Other things */
-    --hover: hsla(0, 3%, 29%, 0.1);
+
     /* channels and buttons when hovered */
-    --active: hsla(0, 0%, 22%, 0.2);
+    --hover: hsla(0, 3%, 29%, 0.1);
+
     /* channels and buttons when clicked or selected */
-    --active-2: hsla(220, 7%, 25%, 0.3);
+    --active: hsla(0, 0%, 22%, 0.2);
+
     /* extra state for transparent buttons */
-    --message-hover: hsla(0, 2%, 8%, 0.25);
+    --active-2: hsla(220, 7%, 25%, 0.3);
+
     /* messages when hovered */
+    --message-hover: hsla(0, 2%, 8%, 0.25);
 
     /* accent colors */
-    --accent-1: var(--blue-1);
     /* links and other accent text */
-    --accent-2: var(--grey-1);
+    --accent-1: var(--blue-1);
+
     /* small accent elements */
-    --accent-3: var(--grey-2);
+    --accent-2: var(--grey-1);
+
     /* accent buttons */
-    --accent-4: var(--grey-3);
+    --accent-3: var(--grey-2);
+
     /* accent buttons when hovered */
-    --accent-5: var(--grey-4);
+    --accent-4: var(--grey-3);
+
     /* accent buttons when clicked */
-    --accent-new: var(--red-5);
+    --accent-5: var(--grey-4);
+
     /* stuff that's normally red like mute/deafen buttons */
-    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent);
+    --accent-new: var(--red-5);
+
     /* background of messages that mention you */
-    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent);
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent);
+
     /* background of messages that mention you when hovered */
-    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent);
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent);
+
     /* background of messages that reply to you */
-    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent);
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent);
+
     /* background of messages that reply to you when hovered */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent);
 
     /* status indicator colors */
-    --online: #40a258;
     /* change to #40a258 for default */
-    --dnd: #d83a41;
+    --online: #40a258;
+
     /* change to #d83a41 for default */
-    --idle: #cc954c;
+    --dnd: #d83a41;
+
     /* change to #cc954c for default */
-    --streaming: #9147ff;
+    --idle: #cc954c;
+
     /* change to #9147ff for default */
-    --offline: var(--text-4);
+    --streaming: #9147ff;
+
     /* change to #82838b for default offline color */
+    --offline: var(--text-4);
 
     /* windows buttons colors */
-    --close-color-hover: #FE6254;
     /* first */
-    --max-color-hover: #28D33F;
+    --close-color-hover: #FE6254;
+
     /* second */
-    --min-color-hover: #FDC92D;
+    --max-color-hover: #28D33F;
+
     /* third */
+    --min-color-hover: #FDC92D;
 
     /* border colors */
-    --border-light: transparent;
     /* general light border color */
-    --border: transparent;
+    --border-light: transparent;
+
     /* general normal border color */
-    --border-hover: transparent;
+    --border: transparent;
+
     /* border color of panels when hovered */
-    --button-border: transparent;
+    --border-hover: transparent;
+
     /* neutral border color of buttons */
+    --button-border: transparent;
 
     /* base colors */
     --grey-1: #272727;
+
     --grey-2: #161616;
+
     --grey-3: #0c0c0c;
+
     --grey-4: #131313;
 
     --red-1: oklch(74.318% 0.11588 20.158);
+
     --red-2: oklch(58.33% 0.19881 25.898);
+
     --red-3: oklch(64.245% 0.11658 20.779);
+
     --red-4: oklch(59.202% 0.11639 21.167);
+
     --red-5: oklch(55.061% 0.18506 25.704);
 
     --green-1: oklch(75% 0.11 170);
+
     --green-2: oklch(70% 0.11 170);
+
     --green-3: oklch(65% 0.11 170);
+
     --green-4: oklch(60% 0.11 170);
+
     --green-5: oklch(55% 0.11 160);
 
     --blue-1: oklch(75% 0.1 215);
+
     --blue-2: oklch(70% 0.1 215);
+
     --blue-3: oklch(65% 0.1 215);
+
     --blue-4: oklch(60% 0.1 215);
+
     --blue-5: oklch(55% 0.1 215);
 
     --yellow-1: oklch(80% 0.11 90);
+
     --yellow-2: oklch(75% 0.11 90);
+
     --yellow-3: oklch(70% 0.11 90);
+
     --yellow-4: oklch(65% 0.11 90);
+
     --yellow-5: oklch(60% 0.11 90);
 
     --purple-1: oklch(75% 0.11 310);
+
     --purple-2: oklch(70% 0.11 310);
+
     --purple-3: oklch(65% 0.11 310);
+
     --purple-4: oklch(60% 0.11 310);
+
     --purple-5: oklch(55% 0.11 310);
 
     --pink-1: hsl(344, 47%, 73%);
+
     --pink-2: #d3869b;
+
     --pink-3: #d3869b;
+
     --pink-4: hsl(344, 47%, 63%);
+
     --pink-5: hsl(344, 47%, 58%);
 
     /* Spotify Player Control Squid GIF Adjustments */
     --chillax-spotify-control-squid-gif-url: "https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0c/Glow_Squid_BE1.gif";
+
     --chillax-spotify-control-squid-width: 25px;
+
     --chillax-spotify-control-squid-height: 25px;
 }

@@ -128,7 +128,7 @@
         --button-outline-primary-text: var(--text-1);
         --card-background-default: var(--bg-3);
         --card-primary-pressed-bg: lime;
-        --card-secondary-bg: blue;
+        --card-secondary-bg: var(--bg-2);
         --card-secondary-pressed-bg: magenta;
         --channel-icon: var(--text-4);
         --channel-text-area-placeholder: var(--text-5);
@@ -202,7 +202,7 @@
         --content-inventory-overlay-text-secondary: var(--text-3);
         --context-menu-backdrop-background: red;
         --control-brand-foreground: var(--accent-2);
-        --control-brand-foreground-new: lime;
+        --control-brand-foreground-new: var(--accent-2);
         --control-connect-background-active: var(--accent-5);
         --control-connect-background-default: var(--accent-4);
         --control-connect-background-hover: var(--accent-3);
@@ -478,6 +478,7 @@
         --scrollbar-auto-track: transparent;
         --scrollbar-thin-thumb: var(--bg-3);
         --scrollbar-thin-track: transparent;
+        --slider-indicator-background: var(--accent-2);
         --spine-default: var(--text-5);
         --spoiler-hidden-background: yellow;
         --spoiler-hidden-background-hover: lime;
@@ -564,6 +565,35 @@
         --white-500: var(--text-1);
     }
 
+    /* Discord video player */
+    .themeAurora_aCnSGZ,
+    .themeBlurple_aCnSGZ,
+    .themeMidnight_aCnSGZ,
+    .themeNitro_aCnSGZ {
+        --custom-dvp-fill: linear-gradient(90deg, var(--background-brand), var(--accent-1));
+        --custom-dvp-track: var(--bg-2);
+        --custom-dvp-buffer: var(--text-4);
+        --custom-dvp-playhead-bg: var(--text-0);
+        --custom-dvp-hover-bg: radial-gradient(ellipse at center, var(--bg-1), transparent 75%);
+        --custom-dvp-speed-bg: var(--bg-1);
+        --custom-dvp-speed-badge-ink: var(--text-0);
+        --custom-dvp-slider-track: var(--bg-2);
+        --custom-dvp-slider-ring: var(--accent-2);
+        --custom-dvp-preview-border: var(--border);
+        --custom-dvp-popout-bg: linear-gradient(135deg, var(--bg-2), transparent 70%), var(--background-surface-high);
+
+        .videoFooterCont_hFq1lM {
+            --white: var(--text-1);
+        }
+        .videoContInnerRelative_hFq1lM {
+            --text-overlay-light: var(--text-1);
+
+            .grabber_p3RiOL {
+                background-color: var(--text-0);
+            }
+        }
+    }
+
     ::placeholder {
         color: var(--text-5);
     }
@@ -610,7 +640,7 @@
     }
 
     .colorPickerSwatch_BorJ2C[style="background-color: rgb(88, 101, 242);"] /* folder color picker swatch */,
-        .newBadge_SOY5H6 /* forum post new badge */,
+        .newBadge_SOY5H6 .badge_4guu7- /* forum post new badge */,
         .mentioned_SY_P2T:before /* mention message left edge */ {
         background-color: var(--accent-2) !important;
     }
@@ -733,7 +763,8 @@
         .emptyChannelIcon_w6h4R2 path[fill='var(--white)'] /* channel start icon */ {
         fill: var(--text-3);
     }
-    .grabber_p3RiOL /* vc volume slider grabber */ {
+    .grabber_p3RiOL,
+    .grabber_OnqacX /* volume slider grabber */ {
         background-color: var(--text-3);
     }
     .badge_4guu7- /* new text badge (right click on person in vc) */ {
@@ -837,15 +868,11 @@
         border-color: var(--bg-2);
     }
 
-    .flash_EajVQV[data-flash=true] /* reply message flash */ {
-        background: var(--background-message-highlight);
-    }
-
     .container_dvN-MP /* modal background */ {
         background-color: var(--bg-4);
     }
 
-    .flash_EajVQV[data-flash='true'] /* reply message flash */ {
+    .flashOverlay_EajVQV /* reply message flash */ {
         background: var(--reply);
     }
 
@@ -909,7 +936,13 @@
         background: var(--bg-3);
     }
 
-    ::selection,
+    .container_Og3lGk .scrollbarGutterStable_tqapBM .details_RGwqSL /* game shop details */,
+    .container_ZTJWQo .scrollbarGutterStable_tqapBM .container_bvFqCe /* quest tiles */ {
+        --text-overlay-light: var(--text-1) !important;
+    }
+
+    /* Selection colors inherit from the body highlight. */
+    body::selection,
     .highlight {
         background: var(--accent-3);
         color: var(--text-0);
